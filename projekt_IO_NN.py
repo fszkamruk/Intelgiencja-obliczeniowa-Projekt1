@@ -7,8 +7,15 @@ import openpyxl
 # 1. Wczytywanie macierzy  pliku .xlsx
 
 def load_distance_matrix(filepath: str) -> pd.DataFrame:
+    arkusze = {
+        "Przykład_TSP_29.xlsx": ("Arkusz2", 29),
+        "Dane_TSP_48.xlsx": ("dane", 48),
+        "Dane_TSP_76.xlsx": ("Arkusz1", 76),
+        "Dane_TSP_127.xlsx": ("Dane", 127),
+    }
+    arkusz, n = arkusze[filepath]
 
-    df = pd.read_excel(filepath, index_col=0)
+    df = pd.read_excel(filepath, sheet_name=arkusz, index_col=0, nrows=n, usecols=range(n + 1))
     df = df.fillna(0)
 
     df.index = df.index.astype(int)
@@ -57,7 +64,7 @@ def nearest_neighbor(d: pd.DataFrame, start: int):
     return trasa
 
 if __name__ == "__main__":
-    file_path_29 = "Dane_TSP_29.xlsx"
+    file_path_29 = "Przykład_TSP_29.xlsx"
 
     print("=== NN dla 29 miast ===")
     try:
